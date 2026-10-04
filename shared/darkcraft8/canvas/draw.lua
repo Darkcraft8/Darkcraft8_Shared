@@ -329,12 +329,14 @@ end
 canvas.linearTransitionToNextCamPos = function(self, camSpeed)
     -- Linear Transition from current Camera position to the next --
     if not vec2.eq(canvasStorage.nextCamPos, canvasStorage.camPos) then
+        canvasStorage.camPos = vec2.lerp((camSpeed or 1) * script.updateDt(), canvasStorage.camPos, canvasStorage.nextCamPos)
+        --[[
         local dist = vec2.sub(canvasStorage.camPos, canvasStorage.nextCamPos)
         dist = vec2.mul(dist, (camSpeed or 1) * script.updateDt())
         local newPos = vec2.sub(canvasStorage.camPos, dist)
         if (math.abs(dist[1]) < 0.005 and math.abs(dist[2]) < 0.005) then
             newPos = canvasStorage.nextCamPos
         end
-        canvasStorage.camPos = newPos
+        canvasStorage.camPos = newPos]]
     end
 end

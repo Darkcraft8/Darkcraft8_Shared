@@ -51,7 +51,13 @@ function D8Tooltip:update(dt)
     end
     if input then
         if player.getProperty("d8TooltipUtilOpen") then
-            local mousePos = vec2.mul(input.mousePosition(), 1 / interface.scale())
+            local mousePos
+            if interface.cursorPosition then
+                mousePos = vec2.mul(interface.cursorPosition(), 1 / interface.scale())
+            else
+                mousePos = vec2.mul(input.mousePosition(), 1 / interface.scale())
+            end
+            
             local paneSize = pane.getSize()
             local panePos = pane.getPosition()
             local paneRect = {
@@ -513,7 +519,12 @@ function D8Tooltip:scriptedItemList(itemList, mousePosition, override, backgroun
     tooltip.gui.itemList.rect[4] = tooltip.gui.itemList.rect[4] + (24 * numberOfItem)
 
     if not self.tooltipCo then
-        local mousePosition = vec2.mul(input.mousePosition(), 1 / interface.scale())
+        local mousePosition
+        if interface.cursorPosition then
+            mousePosition = vec2.mul(interface.cursorPosition(), 1 / interface.scale())
+        else
+            mousePosition = vec2.mul(input.mousePosition(), 1 / interface.scale())
+        end
         tooltip.gui.panefeature.offset = mousePosition
         local offset = {0,0}
         offset = vec2.add(offset, root.imageSize(tooltip.gui.background.fileFooter))
